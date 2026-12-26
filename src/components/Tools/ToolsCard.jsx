@@ -1,5 +1,8 @@
+import { useState } from "react"
 
-function ToolsCard({ tool }) {
+function ToolsCard({ tool, carts, setCarts }) {
+  const [isDisabled, setIsDisabled] = useState(false);
+
   return (
     <div className="flex h-full flex-col rounded-xl border border-gray-200 bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-lg hover:shadow-violet-500/5 sm:p-5">
 
@@ -58,8 +61,13 @@ function ToolsCard({ tool }) {
 
       {/* Buy Button */}
       <button
+        onClick={() => {
+          setCarts([...carts, tool])
+          setIsDisabled(true)
+        }}
+        disabled={isDisabled}
         type="button"
-        className="mt-4 flex h-10 w-full items-center justify-center rounded-full bg-linear-to-r from-[#5633c7] to-[#a000f5] text-xs font-bold text-white transition-all duration-200 hover:opacity-90 hover:shadow-md hover:shadow-violet-500/20"
+        className={`mt-4 flex h-10 w-full items-center justify-center rounded-full ${isDisabled ? 'opacity-50' : 'hover:opacity-90 hover:shadow-md hover:shadow-violet-500/20'} bg-linear-to-r from-[#5633c7] to-[#a000f5] text-xs font-bold text-white transition-all duration-200`}
       >
         Buy Now
       </button>

@@ -1,9 +1,10 @@
 import { use, useState } from "react";
 import ToolsCard from "./ToolsCard";
+import CartItem from "./CartItem";
 
-function Tools({ toolsPromise }) {
+function Tools({ toolsPromise, carts, setCarts }) {
   const [isActiveTab, setIsActiveTab] = useState('products');
-  const [carts, setCarts] = useState([]);
+
 
   const tools = use(toolsPromise);
 
@@ -38,7 +39,7 @@ function Tools({ toolsPromise }) {
             type="button"
             className={`rounded-full ${isActiveTab === 'carts' ? 'bg-linear-to-r from-[#5633c7] to-[#a000f5] text-white shadow-md shadow-violet-500/20' : 'bg-gray-100 text-[#191a1f] transition-colors hover:text-[#5633c7]'}  px-5 py-2 text-xs font-semibold `}
           >
-            Cart (0)
+            Cart ({carts.length})
           </button>
         </div>
 
@@ -56,7 +57,9 @@ function Tools({ toolsPromise }) {
               <div className="flex justify-center items-center p-20 bg-slate-100 mt-6 mx-20 rounded-3xl">
                 <h2 className="text-center text-xs">No Cart Added!!</h2>
               </div> :
-              <></>}
+              <div>
+                {carts.map(cart => <CartItem key={cart.id} tool={cart}></CartItem>)}
+                </div>}
           </>
       }
     </section>
