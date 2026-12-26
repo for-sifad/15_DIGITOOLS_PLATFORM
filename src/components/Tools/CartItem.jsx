@@ -1,5 +1,9 @@
 
-function CartItem({ tool, total, setTotal }) {
+function CartItem({ tool, carts, setCarts, total, setTotal }) {
+    const setFilterCarts = (tool) => {
+        const filterdCarts = carts.filter(cart => cart.name !== tool.name);
+        setCarts(filterdCarts)
+    }
 
     return (
         <div className="flex items-center justify-between gap-4 rounded-xl border border-gray-100 bg-white px-4 py-4 shadow-sm transition-shadow hover:shadow-md">
@@ -25,11 +29,12 @@ function CartItem({ tool, total, setTotal }) {
 
             {/* Remove Button */}
             <button
-                onClick={
-                    () => setTotal(total - tool.price)
-                }
+                onClick={() => {
+                    setTotal(total - tool.price)
+                    setFilterCarts(tool)
+                }}
                 type="button"
-                className="shrink-0 border-0 bg-transparent text-xs font-semibold text-pink-600 transition-colors hover:text-red-700"
+                className="shrink-0 border-0 bg-transparent text-xs font-semibold text-pink-600 transition-colors hover:text-red-700 cursor-pointer"
             >
                 Remove
             </button>
