@@ -39,7 +39,7 @@ function Tools({ toolsPromise }) {
 
       </div>
 
-      <div className="mx-auto mt-8 grid w-[90%] max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto mt-8 grid w-[70%] max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {
           tools.map(tool => <ToolsCard key={tool.id} tool={tool} />)
         }
