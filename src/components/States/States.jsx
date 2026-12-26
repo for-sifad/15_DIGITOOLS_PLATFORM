@@ -7,7 +7,7 @@ function Stats() {
   ]
 
   return (
-    <section className="w-full border-b-[3px] bg-gradient-to-r from-[#5728ed] to-[#a000f5]">
+    <section className="w-full bg-linear-to-r from-[#5728ed] to-[#a000f5]">
       <div className="mx-auto grid w-[90%] max-w-5xl grid-cols-3 py-6 sm:py-8">
 
         {stats.map((stat, index) => (
