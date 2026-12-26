@@ -57,9 +57,17 @@ function Tools({ toolsPromise, carts, setCarts }) {
               <div className="flex justify-center items-center p-20 bg-slate-100 mt-6 mx-20 rounded-3xl">
                 <h2 className="text-center text-xs">No Cart Added!!</h2>
               </div> :
-              <div>
-                {carts.map(cart => <CartItem key={cart.id} tool={cart}></CartItem>)}
-                </div>}
+              <div className="mx-auto mt-8 md:w-[80%] p-12 border border-slate-200 rounded-3xl">
+                <h2 className="mb-2 font-bold">Your Cart</h2>
+                <div className="space-y-3">
+                  {carts.map(cart => <CartItem key={cart.id} tool={cart}></CartItem>)}
+                </div>
+                <div className="flex justify-between mt-2 text-xs">
+                  <h3>Total</h3>
+                  <h3 className="text-lg font-extrabold">$120</h3>
+                </div>
+                <button className="bg-indigo-600 text-white text-sm w-full py-2 rounded-3xl mt-4">Proceed to Checkout</button>
+              </div>}
           </>
       }
     </section>
