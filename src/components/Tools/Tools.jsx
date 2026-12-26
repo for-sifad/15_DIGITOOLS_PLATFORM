@@ -4,6 +4,7 @@ import CartItem from "./CartItem";
 
 function Tools({ toolsPromise, carts, setCarts }) {
   const [isActiveTab, setIsActiveTab] = useState('products');
+  const [total, setTotal] = useState(0);
 
 
   const tools = use(toolsPromise);
@@ -49,7 +50,7 @@ function Tools({ toolsPromise, carts, setCarts }) {
         isActiveTab === 'products' ?
           <div className="mx-auto mt-8 grid md:w-[70%] max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {
-              tools.map(tool => <ToolsCard key={tool.id} tool={tool} carts={carts} setCarts={setCarts} />)
+              tools.map(tool => <ToolsCard key={tool.id} tool={tool} carts={carts} setCarts={setCarts} total={total} setTotal={setTotal} />)
             }
           </div> :
           <>
@@ -60,11 +61,11 @@ function Tools({ toolsPromise, carts, setCarts }) {
               <div className="mx-auto mt-8 md:w-[80%] p-12 border border-slate-200 rounded-3xl">
                 <h2 className="mb-2 font-bold">Your Cart</h2>
                 <div className="space-y-3">
-                  {carts.map(cart => <CartItem key={cart.id} tool={cart}></CartItem>)}
+                  {carts.map(cart => <CartItem key={cart.id} tool={cart} total={total} setTotal={setTotal} ></CartItem>)}
                 </div>
                 <div className="flex justify-between mt-2 text-xs">
                   <h3>Total</h3>
-                  <h3 className="text-lg font-extrabold">$120</h3>
+                  <h3 className="text-lg font-extrabold">${total}</h3>
                 </div>
                 <button className="bg-indigo-600 text-white text-sm w-full py-2 rounded-3xl mt-4">Proceed to Checkout</button>
               </div>}

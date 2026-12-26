@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-function ToolsCard({ tool, carts, setCarts }) {
+function ToolsCard({ tool, carts, setCarts, total, setTotal }) {
   const [isDisabled, setIsDisabled] = useState(false);
 
   return (
@@ -64,6 +64,7 @@ function ToolsCard({ tool, carts, setCarts }) {
         onClick={() => {
           setCarts([...carts, tool])
           setIsDisabled(true)
+          setTotal(total+tool.price)
         }}
         disabled={isDisabled}
         type="button"
