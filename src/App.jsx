@@ -5,6 +5,7 @@ import Stats from './components/States/States'
 import Tools from './components/Tools/Tools'
 import './index.css'
 import { Suspense, useState } from 'react'
+import Steps from './components/Steps/Steps'
 
 const toolsPromise = axios.get('/tools.json').then((response) => response.data);
 
@@ -22,6 +23,7 @@ function App() {
         <Suspense fallback={<div>Loading tools...</div>}>
           <Tools toolsPromise={toolsPromise} carts={carts} setCarts={setCarts}/>
         </Suspense>
+        <Steps />
       </main>
     </>
   )
