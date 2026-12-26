@@ -1,6 +1,6 @@
 
 import { HiOutlinePlay, HiOutlineArrowRight } from 'react-icons/hi'
-import banner from '../../assets/banner.png';
+import banner from '/assets/banner.png';
 
 function Hero() {
     return (
