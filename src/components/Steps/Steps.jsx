@@ -27,7 +27,7 @@ function Steps() {
           {/* Step 1 */}
           <div className="relative flex flex-col items-center justify-center rounded-xl border border-gray-100 bg-white px-5 py-8 text-center shadow-sm transition-shadow hover:shadow-md">
 
-            <span className="absolute right-3 top-3 flex items-center justify-center rounded-full bg-gradient-to-r from-violet-700 to-purple-600 p-1.5 text-xs font-bold text-white">
+            <span className="absolute right-3 top-3 flex items-center justify-center rounded-full bg-linear-to-r from-violet-700 to-purple-600 p-1.5 text-xs font-bold text-white">
               01
             </span>
 
@@ -47,7 +47,7 @@ function Steps() {
           {/* Step 2 */}
           <div className="relative flex flex-col items-center justify-center rounded-xl border border-gray-100 bg-white px-5 py-8 text-center shadow-sm transition-shadow hover:shadow-md">
 
-            <span className="absolute right-3 top-3 flex items-center justify-center rounded-full bg-gradient-to-r from-violet-700 to-purple-600 p-1.5 text-xs font-bold text-white">
+            <span className="absolute right-3 top-3 flex items-center justify-center rounded-full bg-linear-to-r from-violet-700 to-purple-600 p-1.5 text-xs font-bold text-white">
               02
             </span>
 
@@ -67,7 +67,7 @@ function Steps() {
           {/* Step 3 */}
           <div className="relative flex flex-col items-center justify-center rounded-xl border border-gray-100 bg-white px-5 py-8 text-center shadow-sm transition-shadow hover:shadow-md sm:col-span-2 lg:col-span-1">
 
-            <span className="absolute right-3 top-3 flex items-center justify-center rounded-full bg-gradient-to-r from-violet-700 to-purple-600 p-1.5 text-xs font-bold text-white">
+            <span className="absolute right-3 top-3 flex items-center justify-center rounded-full bg-linear-to-r from-violet-700 to-purple-600 p-1.5 text-xs font-bold text-white">
               03
             </span>
 

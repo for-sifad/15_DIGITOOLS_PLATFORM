@@ -6,6 +6,7 @@ import Tools from './components/Tools/Tools'
 import './index.css'
 import { Suspense, useState } from 'react'
 import Steps from './components/Steps/Steps'
+import Pricing from './components/Pricing/Pricing'
 
 const toolsPromise = axios.get('/tools.json').then((response) => response.data);
 
@@ -24,6 +25,7 @@ function App() {
           <Tools toolsPromise={toolsPromise} carts={carts} setCarts={setCarts}/>
         </Suspense>
         <Steps />
+        <Pricing />
       </main>
     </>
   )
