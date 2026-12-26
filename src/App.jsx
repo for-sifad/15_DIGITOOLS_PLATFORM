@@ -14,7 +14,7 @@ function App() {
   return (
     <>
       <header>
-        <Navbar />
+        <Navbar carts={carts} />
         <Hero />
       </header>
       <main>

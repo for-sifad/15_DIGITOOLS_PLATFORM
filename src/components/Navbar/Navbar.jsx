@@ -17,7 +17,7 @@ const navLinks = [
 const linkStyle =
   'whitespace-nowrap text-sm font-semibold leading-none text-[#191a1f] no-underline transition-colors duration-200 hover:text-[#5633c7]'
 
-function Navbar() {
+function Navbar({ carts }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const closeMenu = () => setIsMenuOpen(false)
@@ -50,7 +50,12 @@ function Navbar() {
 
         {/* Desktop Actions */}
         <div className="ml-auto hidden items-center gap-3 md:flex">
-          <CartButton />
+          <div className='relative'>
+            <CartButton />
+            {
+              carts.length > 0 && <div className='absolute top-0 right-0 text-xs bg-red-500 text-white w-4 flex justify-center items-center rounded-full'>{carts.length}</div>
+            }
+          </div>
 
           <a
             href="#login"
@@ -86,11 +91,10 @@ function Navbar() {
       {/* Mobile Navigation */}
       <div
         id="mobile-navigation"
-        className={`absolute left-0 top-full w-full border-b border-gray-200 bg-white shadow-lg transition-all duration-300 md:hidden ${
-          isMenuOpen
-            ? 'visible translate-y-0 opacity-100'
-            : 'invisible -translate-y-2 opacity-0 pointer-events-none'
-        }`}
+        className={`absolute left-0 top-full w-full border-b border-gray-200 bg-white shadow-lg transition-all duration-300 md:hidden ${isMenuOpen
+          ? 'visible translate-y-0 opacity-100'
+          : 'invisible -translate-y-2 opacity-0 pointer-events-none'
+          }`}
       >
         <nav
           aria-label="Mobile navigation"
