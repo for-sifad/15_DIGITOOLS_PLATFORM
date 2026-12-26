@@ -7,11 +7,13 @@ import './index.css'
 import { Suspense, useState } from 'react'
 import Steps from './components/Steps/Steps'
 import Pricing from './components/Pricing/Pricing'
+import CTA from './components/CTA/CTA'
+import Footer from './components/Footer/Footer'
 
 const toolsPromise = axios.get('/tools.json').then((response) => response.data);
 
 function App() {
-    const [carts, setCarts] = useState([]);
+  const [carts, setCarts] = useState([]);
 
   return (
     <>
@@ -19,13 +21,16 @@ function App() {
         <Navbar carts={carts} />
         <Hero />
       </header>
+
       <main>
         <Stats />
         <Suspense fallback={<div>Loading tools...</div>}>
-          <Tools toolsPromise={toolsPromise} carts={carts} setCarts={setCarts}/>
+          <Tools toolsPromise={toolsPromise} carts={carts} setCarts={setCarts} />
         </Suspense>
         <Steps />
         <Pricing />
+        <CTA />
+        <Footer />
       </main>
     </>
   )
