@@ -1,9 +1,9 @@
-function App() {
+import Navbar from './components/Navbar/Navbar'
+import './index.css'
 
+function App() {
   return (
-    <>
-    <h2>Hello</h2>
-    </>
+    <Navbar />
   )
 }
 
